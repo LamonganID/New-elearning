@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('video_path')->nullable();
-            $table->enum('video_status', ['uploading','ready','failed'])->default('uploading');
+            $table->enum('video_status', ['uploading', 'ready', 'failed'])->default('uploading');
             $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });

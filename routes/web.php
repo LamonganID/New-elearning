@@ -48,8 +48,8 @@ Route::middleware(['auth', 'role:student'])->group(function () {
 
     Route::livewire('/student/courses/{course}/lessons/{lesson}', 'student.lessons.watch')
         ->name('student.lessons.watch');
-    
-    Route::livewire('/courses/{course}/certificate','student.courses.certificate')->name('student.courses.certificate');
+
+    Route::livewire('/courses/{course}/certificate', 'student.courses.certificate')->name('student.courses.certificate');
 
     Route::get('/student/courses/{course}/lessons/{lesson}/video', function (
         Course $course,
@@ -71,7 +71,7 @@ Route::middleware(['auth', 'role:student'])->group(function () {
         abort_unless($enrolled, 403);
 
         abort_if(
-            !Storage::disk('local')->exists($lesson->video_path),
+            ! Storage::disk('local')->exists($lesson->video_path),
             404
         );
 

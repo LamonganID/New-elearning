@@ -9,10 +9,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
@@ -65,11 +65,17 @@ class User extends Authenticatable implements MustVerifyEmail
             : $initials;
     }
 
+    /**
+     * @return HasMany<CourseEnrollment, $this>
+     */
     public function enrollments(): HasMany
     {
         return $this->hasMany(CourseEnrollment::class);
     }
 
+    /**
+     * @return HasMany<LessonProgress, $this>
+     */
     public function lessonProgress(): HasMany
     {
         return $this->hasMany(LessonProgress::class);
